@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <span class="logo"></span>
+      <div>
+        <h1>Library Management System</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <nav>
+    <button class="tab-btn active" onclick="showTab('books')">Books</button>
+    <button class="tab-btn"        onclick="showTab('members')">Members</button>
+    <button class="tab-btn"        onclick="showTab('borrow')">Borrow</button>
+    <button class="tab-btn"        onclick="showTab('return')">Return</button>
+    <button class="tab-btn"        onclick="showTab('history')">History</button>
+  </nav>
+
+  <main>
+
+    <!-- TAB 1: BOOKS -->
+    <div id="tab-books" class="tab-content active">
+      <section class="card">
+        <h2>Add New Book</h2>
+        <form id="add-book-form">
+          <input type="text" id="title"    placeholder="Book Title"  required />
+          <input type="text" id="author"   placeholder="Author Name" required />
+          <input type="text" id="category" placeholder="Category"    required />
+          <button type="submit">Add Book</button>
+        </form>
+        <p id="add-book-msg" class="message"></p>
+      </section>
+      <section class="card">
+        <div class="section-header">
+          <h2>Book List</h2>
+          <button class="btn-green" onclick="loadBooks()">🔄 Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="books-body">
+              <tr><td colspan="6" class="empty-row">Click Refresh to load books.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: MEMBERS -->
+    <div id="tab-members" class="tab-content">
+      <section class="card">
+        <h2>Register New Member</h2>
+        <form id="add-member-form">
+          <input type="text"  id="member-name"    placeholder="Full Name"    required />
+          <input type="email" id="member-email"   placeholder="Email"        required />
+          <input type="text"  id="member-contact" placeholder="Phone Number" required />
+          <button type="submit">Register</button>
+        </form>
+        <p id="add-member-msg" class="message"></p>
+      </section>
+      <section class="card">
+        <div class="section-header">
+          <h2>Member List</h2>
+          <button class="btn-green" onclick="loadMembers()">🔄 Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Action</th></tr>
+            </thead>
+            <tbody id="members-body">
+              <tr><td colspan="5" class="empty-row">Click Refresh to load members.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: BORROW -->
+    <div id="tab-borrow" class="tab-content">
+      <section class="card">
+        <h2>📤 Borrow a Book</h2>
+        <p class="hint">Enter the Member ID and Book ID. Makikita ang IDs sa Books at Members tab.</p>
+        <form id="borrow-form">
+          <input type="number" id="borrow-member-id" placeholder="Member ID" min="1" required />
+          <input type="number" id="borrow-book-id"   placeholder="Book ID"   min="1" required />
+          <button type="submit">Borrow Book</button>
+        </form>
+        <p id="borrow-msg" class="message"></p>
+      </section>
+      <div class="info-box">
+        <strong>ℹ️ How it works:</strong>When a book is borrowed, a transaction record is created and the book will be marked as
+<span class="badge badge-unavailable">❌ Borrowed</span>.
+The due date is automatically set to 7 days from today.
+      </div>
+    </div>
+
+    <!-- TAB 4: RETURN -->
+    <div id="tab-return" class="tab-content">
+      <section class="card">
+        <h2>📥 Return a Book</h2>
+        <p class="hint">enter the Transaction ID. To see it, go to the History tab.</p>
+        <form id="return-form">
+          <input type="number" id="return-txn-id" placeholder="Transaction ID" min="1" required />
+          <button type="submit">Return Book</button>
+        </form>
+        <p id="return-msg" class="message"></p>
+      </section>
+      <div class="info-box">
+        <strong>ℹ️ How it works:</strong>When a book is returned, the transaction is marked as returned
+        and the book becomes <span class="badge badge-available">✅ Available</span> again.
+      </div>
+    </div>
+
+    <!-- TAB 5: HISTORY -->
+    <div id="tab-history" class="tab-content">
+      <section class="card">
+        <div class="section-header">
+          <h2>📋 Transaction History</h2>
+          <button class="btn-green" onclick="loadTransactions()">🔄 Load</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Txn ID</th><th>Member</th><th>Book</th><th>Borrowed</th><th>Due Date</th><th>Status</th><th>Returned On</th></tr>
+            </thead>
+            <tbody id="txn-body">
+              <tr><td colspan="7" class="empty-row">Click Load to view transactions.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

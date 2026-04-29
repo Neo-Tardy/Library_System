@@ -1,0 +1,188 @@
+/* ── RESET ─────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* ── BASE ──────────────────────────────────── */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f0f4f8;
+  color: #2d3748;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ────────────────────────────────── */
+header {
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  color: white;
+  padding: 22px 28px;
+}
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  /* Title stays LEFT — no centering here */
+}
+.logo { font-size: 2.4rem; }
+header h1 { font-size: 1.6rem; font-weight: 700; }
+header p  { font-size: 0.85rem; color: #a0aec0; margin-top: 2px; }
+
+/* ── NAV TABS ──────────────────────────────── */
+nav {
+  background: #2d3748;
+  display: flex;
+  gap: 4px;
+  /* Center the tabs */
+  justify-content: center;
+  padding: 0 28px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.tab-btn {
+  background: transparent;
+  color: #a0aec0;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 0;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab-btn:hover  { color: white; background: transparent; }
+.tab-btn.active { color: white; border-bottom-color: #68d391; }
+
+/* ── MAIN ──────────────────────────────────── */
+main {
+  max-width: 780px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+/* ── TAB CONTENT ───────────────────────────── */
+.tab-content         { display: none; flex-direction: column; gap: 22px; }
+.tab-content.active  { display: flex; }
+
+/* ── CARD ──────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+.card h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1a202c;
+  margin-bottom: 0;
+}
+
+/* ── SECTION HEADER ────────────────────────── */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #edf2f7;
+}
+.card h2 { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #edf2f7; }
+.section-header h2 { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+/* ── INFO BOX ──────────────────────────────── */
+.info-box {
+  background: #ebf8ff;
+  border-left: 4px solid #4299e1;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 0.88rem;
+  color: #2c5282;
+  line-height: 1.7;
+}
+
+/* ── HINT ──────────────────────────────────── */
+.hint { font-size: 0.84rem; color: #718096; margin-bottom: 12px; margin-top: -8px; }
+
+/* ── FORMS ─────────────────────────────────── */
+form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+form input {
+  flex: 1;
+  min-width: 160px;
+  padding: 10px 14px;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  color: #2d3748;
+  background: #fafafa;
+  transition: border-color 0.2s, background 0.2s;
+}
+form input:focus { outline: none; border-color: #4a5568; background: white; }
+
+/* ── BUTTONS ───────────────────────────────── */
+button {
+  padding: 10px 22px;
+  background: #2d3748;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+button:hover   { background: #1a202c; }
+.btn-green     { background: #276749; font-size: 0.84rem; padding: 8px 16px; }
+.btn-green:hover { background: #1e5236; }
+.btn-delete    { background: #c53030; padding: 5px 12px; font-size: 0.8rem; }
+.btn-delete:hover { background: #9b2c2c; }
+
+/* ── TABLE ─────────────────────────────────── */
+.table-wrapper { overflow-x: auto; }
+table          { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+th {
+  background: #f7fafc;
+  color: #4a5568;
+  font-weight: 600;
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f4f8;
+  vertical-align: middle;
+}
+tr:last-child td  { border-bottom: none; }
+tr:hover td       { background: #f7fafc; }
+.empty-row        { text-align: center; color: #a0aec0; font-style: italic; padding: 24px; }
+
+/* ── BADGES ────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-available   { background: #c6f6d5; color: #22543d; }
+.badge-unavailable { background: #fed7d7; color: #742a2a; }
+.badge-returned    { background: #c6f6d5; color: #22543d; }
+.badge-borrowed    { background: #feebc8; color: #7b341e; }
+.badge-overdue     { background: #fed7d7; color: #742a2a; }
+
+/* ── MESSAGES ──────────────────────────────── */
+.message { margin-top: 12px; font-size: 0.88rem; font-weight: 500; min-height: 20px; }
+.message.success { color: #276749; }
+.message.error   { color: #c53030; }
+
+/* ── FOOTER ────────────────────────────────── */
+footer { text-align: center; padding: 28px; font-size: 0.82rem; color: #a0aec0; }
+
+/* ── OVERDUE ROW ───────────────────────────── */
+.row-overdue td { background: #fff5f5 !important; }
